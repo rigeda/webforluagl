@@ -18,7 +18,8 @@ html:focus{
 .home{
     position: relative;
     margin: 0px;
-    background: linear-gradient(to bottom right,rgb(120,120,120),rgb(180,180,180));
+    background: #0c1322 url("../images/hero-bg.svg") center / cover no-repeat;
+    display: flow-root;	/* keep the menu's top margin inside the background */
      padding-bottom:150px;
 }
 nav{
@@ -152,6 +153,9 @@ nav .menu{
         width: 70%;
         margin: auto;
         padding-bottom: 10px;
+    }
+    .homeinner .side img{
+        filter: drop-shadow(0 0 28px rgba(220,230,255,0.75));	/* the background's light is beside the text here */
     }
     .homeinner .top{
         width: 90%;
@@ -307,7 +311,7 @@ nav .menu{
     color: #ccc;
     border-radius: 2px;
     padding: 1em;
-
+    overflow-x: auto;	/* a long line scrolls in its box instead of widening the page */
 }
 .code .orange{
     color: #f08d49;
