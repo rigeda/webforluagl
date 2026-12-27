@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link href="https://fonts.googleapis.com/css?family=Heebo|Titillium+Web&display=swap" rel="stylesheet"> 
-    <link href="https://fonts.googleapis.com/css?family=DM+Sans&display=swap" rel="stylesheet"> 
+    <meta name="description" content="lua-gl: a Lua library to make interactive diagram editors such as schematic editors, flowcharts and block diagrams.">
+    <link href="https://fonts.googleapis.com/css?family=Heebo|Titillium+Web&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=DM+Sans&display=swap" rel="stylesheet">
     <title>Lua-gl</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <!-- Home -->
     <section class="home" id="home">
-            <a href="logo"><img src="" alt=""></a>
         <nav>
             <li class="heading"><a class="active" href="#home">Home</a></li>
             <button class="menu"><i class="fas fa-bars"></i></button>
@@ -21,10 +21,10 @@
             <li class="heading"><a href="#about">About</a></li>
             <li class="heading"><a href="#demo">Demo</a></li>
             <li class="heading"><a href="#install">Install</a></li>
-            <li class="heading"><a href="https://github.com/Deepak123bharat/lua-gl/wiki" target="_blank">Docs</a></li>
+            <li class="heading"><a href="https://github.com/rigeda/lua-gl#readme" target="_blank">Docs</a></li>
             <li class="heading"><a href="https://github.com/rigeda/lua-gl" target="_blank">Src</a></li>
         </div>
-    </nav> 
+    </nav>
     <div class="homeinner">
         <div class="top">
             <h1 class="heading">Lua-gl</h1>
@@ -32,11 +32,11 @@
             <a href="#about">Learn More</a>
         </div>
         <div class="side">
-            <img src="images/logo.png" alt="Robot Image">
+            <img src="images/logo.png" alt="Lua-gl logo">
         </div>
     </div>
-    </section>  
-    
+    </section>
+
     <!-- About -->
     <section class="about mod" id="about">
         <h2 class="heading">Why Choose Lua-gl?</h2>
@@ -51,24 +51,25 @@
 					<li>It has a single data structure</li>
 				</ul>
 			</li>
-			<li>Well proven language of choise in well known projects like:
+			<li>A well proven language of choice in well known projects like:
 				<ul>
-					<li>Mediawiki (Wikipedia)</li>
+					<li>MediaWiki (Wikipedia)</li>
 					<li>Wireshark</li>
 					<li>World of Warcraft</li>
-					<li>LuaTex</li>
-					<li>NMAP</li>
+					<li>LuaTeX</li>
+					<li>Nmap</li>
 					<li>Celestia</li>
 					<li>and so on...</li>
 				</ul>
 			</li>
 			</ul>
-			These reasons by themself make it a very powerful language for newcomers to adopt to get things done. <br><br>
-			
+			These reasons by themselves make it a very powerful language for newcomers to adopt to get things done. <br><br>
+
 			<ul>
-			<li><b>Lua-GL finally modularizes the design of complex software in a language that can be adapted by non expert programmers.</b></li> Most graphical software are mamoth code bases in languages such as C/C++/.NET/Java which are comparitively harder to adopt than languages like Python, Ruby and Lua. On top of that they don't incorporate modularity and flexibility by abstracting away the design into multiple layers. 
-			<li><b>Lua-GL aims to provide the 1st level library in a well chosen simple scripting language that can provide all the mechanisms to create complex graphical software</b></li> Software like a electronic schematic editor or a block diagram creator software similar to Microsoft Visio. It abstract away all the complex graphical operations and provides a simple extensible API that can be used to create a software with custom behavior, functionality and workflow. 
-			<li><b>Lua-GL even goes a step further by abstracting away the underlying GUI framework</b></li> to make it easy to swap it for say QT or even Javascript routines now that we can run Lua directly on the <a href="https://fengari.io/">browser</a>.
+			<li><b>Lua-GL modularizes the design of complex software in a language that can be adopted by non expert programmers.</b></li> Most graphical software are mammoth code bases in languages such as C/C++/.NET/Java which are comparatively harder to adopt than languages like Python, Ruby and Lua. On top of that they don't incorporate modularity and flexibility by abstracting away the design into multiple layers.
+			<li><b>Lua-GL provides the 1st level library in a well chosen simple scripting language with all the mechanisms to create complex graphical software</b></li> like an electronic schematic editor or a block diagram creator similar to Microsoft Visio. It manages a drawing made of objects (lines, rectangles, ellipses, arcs, text), ports on the objects and connectors between the ports, with the interactive operations on them (drawing, moving, dragging with the connectors following, routing connectors around blocks), undo, grouping, saving and loading, zooming and printing. The application builds its own user interface, behavior and workflow on top of it with the API and hooks.
+			<li><b>Lua-GL abstracts away the underlying GUI framework.</b></li> All the drawing goes through one backend module: <a href="https://github.com/pkulchenko/wxlua" target="_blank">wxLua</a> (the default), <a href="https://www.tecgraf.puc-rio.br/iup/" target="_blank">IUP and CD</a>, or headless (no GUI at all, for scripts and tests, with SVG output). Supporting another GUI library is one more module.
+			<li><b>Lua-GL is the drawing engine of <a href="https://rigeda.org/" target="_blank">rigeda</a>, a schematic editor built from a small core and plugins.</b></li>
 			</ul>
    With these design choices for Lua-GL it simply makes things a lot easier, faster, interoperable and more scalable for projects using it.
         </p>
@@ -79,62 +80,62 @@
         <h3 class="heading">Demo Project Example</h3>
         <div class="demoinner mod">
             <div>
-                <img src="gif/giphy.gif" alt="">
+                <img src="gif/giphy.gif" alt="Grouping shapes into a transistor symbol">
             </div>
             <div class="first">
                 <h4>Creating complex shapes by grouping</h4>
                 <p>Lua-GL provides basic shapes which can be grouped to form complex shapes such as a PNP bipolar transistor symbol shown here in the demo application.</p>
-                
+
             </div>
         </div>
         <div class="demoinner mod d2">
             <div class="second">
                 <h4>Adding ports to objects</h4>
                 <p>Lua-GL provides mechanisms to add ports. A port is any point which is sticky to connectors. Your application decides and controls how they look. The demo application here shows ports being added to objects.</p>
-                
+
             </div>
             <div class="demo2">
-                <img src="gif/giphy1.gif" alt="">
+                <img src="gif/giphy1.gif" alt="Adding ports to objects">
             </div>
         </div>
         <div class="demoinner mod">
             <div>
-                <img src="gif/giphy2.gif" alt="">
+                <img src="gif/giphy2.gif" alt="Drawing connectors between ports">
             </div>
             <div class="first">
                 <h4>Adding connectors between ports</h4>
                 <p>Lua-GL provides mechanisms to add connectors. Your application decides how they look or route. The demo application shows one implementation of the connectors that is possible.</p>
-                
+
             </div>
         </div>
         <div class="demoinner mod d2">
             <div class="second">
                 <h4>Dragging objects</h4>
                 <p>Lua-GL provides the mechanisms to drag objects/connectors. Dragging items maintains their connector interconnections. Your application decides how dragging behaves and looks. The demo application shows one implementation of dragging.</p>
-                
+
             </div>
             <div class="demo2">
-                <img src="gif/giphy3.gif" alt="">
+                <img src="gif/giphy3.gif" alt="Dragging objects">
             </div>
         </div>
         <div class="demoinner mod">
             <div>
-                <img src="gif/giphy4.gif" alt="">
+                <img src="gif/giphy4.gif" alt="Dragging connector segments">
             </div>
             <div class="first">
                 <h4>Dragging Connector Segments</h4>
                 <p>The demo application shows here an implementation of dragging the parts of a connector to reshape it.</p>
-                
+
             </div>
         </div>
          <div class="demoinner mod d2">
             <div class="second">
                 <h4>Autorouting</h4>
                 <p>Lua-GL comes with its own auto-router to find the shortest path for connector routing if your application decides to use it. Your application can add its own router with routing policies quite easily. The demo application here shows the autorouter in action.</p>
-                
+
             </div>
             <div class="demo2">
-                <img src="gif/giphy5.gif" alt="">
+                <img src="gif/giphy5.gif" alt="The autorouter routing a connector">
             </div>
         </div>
     </section>
@@ -143,85 +144,45 @@
     <section class="install mod" id="install">
         <h3 class="heading">Installation and Usage</h3>
             <p>
-First of all, you should have an IUP and CD library on your local system. <br>
-Download IUP from <a href="https://www.tecgraf.puc-rio.br/iup/" target="_blank">link</a> <br>
-Download CD from <a href="https://www.tecgraf.puc-rio.br/cd/" target="_blank">link</a> <br>
-Install lua-gl using luarocks <br> <br>
+Lua-gl needs <a href="https://www.lua.org/" target="_blank">Lua</a> 5.2 or later, the <a href="https://github.com/aryajur/tableUtils" target="_blank">tableUtils</a> and <a href="https://github.com/aryajur/bit" target="_blank">bit</a> modules, and the GUI library of the backend you use: <a href="https://github.com/pkulchenko/wxlua" target="_blank">wxLua</a> or <a href="https://www.tecgraf.puc-rio.br/iup/" target="_blank">IUP and CD</a> (none for the headless backend). <br>
+Get the source and install it with luarocks from the source folder, or add its <i>src</i> folder to your package.path: <br> <br>
             </p>
-            <div class="code">luarocks <span class="require">install</span> lua-gl</div>
+            <div class="code">git clone https://github.com/rigeda/lua-gl.git <br>
+cd lua-gl <br>
+luarocks <span class="require">make</span> lua-gl-scm-1.rockspec</div>
             <p>
-                Some examples of using the library. Full details can be found in the documentation. <br>
-
-To use the module simply do <br>
-<div class="code">
-<span class="require">require</span>(<span class="orange">"iuplua"</span>) <br>
-<span class="require">require</span>(<span class="orange">"iupluaimglib"</span>) <br>
-<span class="require">require</span>(<span class="orange">"cdlua"</span>) <br>
-<span class="require">require</span>(<span class="orange">"iupluacd"</span>) <br> <br>
-
-<span class="var">LGL</span> = <span class="require">require</span>(<span class="orange">"lua-gl"</span>)
-</div>
+A first program with wxLua: a window with two blocks, a port on each and a connector between them. The first block follows the mouse until the next click.
             </p>
-            <p>Creating a canvas object</p>
-            <div class="code"><span class="var">cnvobj</span> = <span class="var">LGL</span>.<span class="require">new</span>{ <span class="var">grid_x</span> = <span class="const">40</span>, <span class="var">grid_y</span> = <span class="const">40</span>, <span class="var">width</span> = <span class="const">600</span>, <span class="var">height</span> = <span class="const">300</span>, <span class="var">gridVisibility</span> = <span class="bool">true</span> }</div>
-            <p>cnvobj is an object of the IUP canvas. Canvas can be accessed by cnvobj like canvas = cnvobj.cnv and we can perform operations on canvas using cnvobj.</p>
             <div class="code">
-                <pre><span class="var">dlg</span> = <span class="var">iup</span>.<span class="require">dialog</span>{ 
-    <span class="var">iup</span>.<span class="require">vbox</span>{
-        <span class="var">iup</span>.<span class="require">label</span>{title = <span class="orange">"----------------Canvas---------------"</span>},
-        <span class="var">cnvobj</span>.<span class="var">cnv</span>,
-    },
-    <span class="var">title</span> = <span class="orange">"lua-gl"</span>,
-}
-<span class="var">dlg</span>:<span class="require">showxy</span>(<span class="var">iup</span>.<span class="var">CENTER</span> , <span class="var">iup</span>.<span class="var">CENTER</span>)
+                <pre><span class="require">require</span>(<span class="orange">"wx"</span>)
+<span class="if">local</span> <span class="var">LGL</span> = <span class="require">require</span>(<span class="orange">"lua-gl"</span>)
 
-<span class="if">if</span> <span class="var">iup</span>.<span class="require">MainLoopLevel</span>() == <span class="const">0</span> <span class="if">then</span>
-   <span class="var">iup</span>.<span class="require">MainLoop</span>()
-   <span class="var">iup</span>.<span class="require">Close</span>()
-<span class="if">end</span> </pre>
+<span class="if">local</span> <span class="var">frame</span> = <span class="var">wx</span>.<span class="require">wxFrame</span>(<span class="var">wx</span>.<span class="var">NULL</span>, <span class="var">wx</span>.<span class="var">wxID_ANY</span>, <span class="orange">"lua-gl"</span>)
+<span class="if">local</span> <span class="var">cnvobj</span> = <span class="var">LGL</span>.<span class="require">new</span>{<span class="var">parent</span> = <span class="var">frame</span>, <span class="var">width</span> = <span class="const">700</span>, <span class="var">height</span> = <span class="const">500</span>,
+    <span class="var">grid_x</span> = <span class="const">10</span>, <span class="var">grid_y</span> = <span class="const">10</span>, <span class="var">snapGrid</span> = <span class="bool">true</span>, <span class="var">gridVisibility</span> = <span class="bool">true</span>}
+<span class="if">local</span> <span class="var">sizer</span> = <span class="var">wx</span>.<span class="require">wxBoxSizer</span>(<span class="var">wx</span>.<span class="var">wxVERTICAL</span>)
+<span class="var">sizer</span>:<span class="require">Add</span>(<span class="var">cnvobj</span>.<span class="var">cnv</span>, <span class="const">1</span>, <span class="var">wx</span>.<span class="var">wxEXPAND</span>)    <span class="orange">-- cnvobj.cnv is the canvas window</span>
+<span class="var">frame</span>:<span class="require">SetSizerAndFit</span>(<span class="var">sizer</span>)
+
+<span class="orange">-- Two blocks with a port each and a connector between them</span>
+<span class="if">local</span> <span class="var">b1</span> = <span class="var">cnvobj</span>:<span class="require">drawObj</span>(<span class="orange">"RECT"</span>, {{<span class="var">x</span> = <span class="const">100</span>, <span class="var">y</span> = <span class="const">100</span>}, {<span class="var">x</span> = <span class="const">200</span>, <span class="var">y</span> = <span class="const">250</span>}})
+<span class="if">local</span> <span class="var">b2</span> = <span class="var">cnvobj</span>:<span class="require">drawObj</span>(<span class="orange">"RECT"</span>, {{<span class="var">x</span> = <span class="const">450</span>, <span class="var">y</span> = <span class="const">200</span>}, {<span class="var">x</span> = <span class="const">550</span>, <span class="var">y</span> = <span class="const">350</span>}})
+<span class="var">cnvobj</span>:<span class="require">addPort</span>(<span class="const">200</span>, <span class="const">180</span>, <span class="var">b1</span>.<span class="var">id</span>)
+<span class="var">cnvobj</span>:<span class="require">addPort</span>(<span class="const">450</span>, <span class="const">280</span>, <span class="var">b2</span>.<span class="var">id</span>)
+<span class="var">cnvobj</span>:<span class="require">drawConnector</span>({{<span class="var">start_x</span> = <span class="const">200</span>, <span class="var">start_y</span> = <span class="const">180</span>, <span class="var">end_x</span> = <span class="const">450</span>, <span class="var">end_y</span> = <span class="const">280</span>}})
+
+<span class="var">frame</span>:<span class="require">Show</span>(<span class="bool">true</span>)
+<span class="var">cnvobj</span>:<span class="require">dragObj</span>({<span class="var">b1</span>})
+<span class="var">wx</span>.<span class="require">wxGetApp</span>():<span class="require">MainLoop</span>()</pre>
             </div>
+            <p>
+The <a href="https://github.com/rigeda/lua-gl#readme" target="_blank">README</a> describes the backends, logging and tests, and the <a href="https://github.com/rigeda/lua-gl/tree/master/Demo" target="_blank">demo application</a> is a complete drawing program with a Lua terminal to try the API.
+            </p>
     </section>
-
-    <!-- Community -->
-    <!--<section class="community mod" id="community">
-        <h3>Our Community</h3>
-        <p class="headingp">The Lua-gl community is an active group of developers, problem solvers. The door is always open to contribute, collaborate and share your ideas.</p>
-        <div class="communityinner">
-            <div class="personinfo">
-                <div>
-                    <img src="images/testperson.jpg" alt="Contributor">
-                </div>
-                <div class="info">
-                    <h5 class="heading">Deepak Singh Rathore</h5>
-                    <h6>Developer</h6>
-                    <div class="contacticon">
-                        <a href="https://github.com/Deepak123bharat" target="_blank"><i class="fab fa-github-square"></i></a>
-                        <a href="https://www.linkedin.com/in/deepak-singh-rathore-a100aa181/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        
-                    </div>
-                </div>
-            </div>
-
-            <div class="personinfo">
-                <div>
-                    <img src="images/testperson.jpg" alt="Contributor">
-                </div>
-                <div class="info">
-                    <h5 class="heading">Milind Gupta</h5>
-                    <h6>CEO</h6>
-                    <div class="contacticon">
-                        <a href="https://github.com/aryajur" target="_blank"><i class="fab fa-github-square"></i></a>
-                        <a href="https://www.linkedin.com/in/milind-gupta-00b37a4/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <a href="" target="_blank"><i class="fab fa-twitter-square"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>-->
 
     <!-- Footer -->
     <section class="footer">
-        Copyright <i class="fas fa-copyright i"></i> Lua-gl 2020 - All Right Reserved
+        Copyright <i class="fas fa-copyright i"></i> 2020-2026 Lua-gl. MIT License.
     </section>
     <script src="js/jquery-3.4.1.min.js"></script>
     <script src="js/all.min.js"></script>
